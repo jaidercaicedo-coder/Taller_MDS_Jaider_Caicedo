@@ -3,7 +3,7 @@ DROP DATABASE IF EXISTS control_escolar;
 CREATE DATABASE control_escolar;
 USE control_escolar;
 
--- 2. TABLAS MAESTRAS (Sin llaves foráneas)
+-- 2. TABLAS MAESTRAS 
 CREATE TABLE Sexo (
     ID_SEXO VARCHAR(4) PRIMARY KEY,
     SEXO TEXT
@@ -19,11 +19,11 @@ CREATE TABLE Materias (
     MATERIA TEXT
 );
 
--- 3. TABLA DE MAESTROS (Depende de Sexo y Carrera)
+-- 3. TABLA DE MAESTROS 
 CREATE TABLE Datos_maestro (
     ID_MAESTRO VARCHAR(4) PRIMARY KEY,
     NOMBRE TEXT,
-    DIRECCIÓN VARCHAR(100), -- Amplié el tamaño para direcciones reales
+    DIRECCIÓN VARCHAR(100), 
     TELEFONO VARCHAR(20),
     ID_SEXO VARCHAR(4),
     ID_CARRERA VARCHAR(4),
@@ -31,7 +31,7 @@ CREATE TABLE Datos_maestro (
     FOREIGN KEY (ID_CARRERA) REFERENCES Carrera(ID_CARRERA)
 );
 
--- 4. TABLA DE ASIGNACIÓN (Relación Muchos a Muchos entre Maestro y Materia)
+-- 4. TABLA DE ASIGNACIÓN 
 CREATE TABLE Asignación (
     ID_MAESTRO VARCHAR(4),
     ID_MATERIA VARCHAR(4),
@@ -60,19 +60,19 @@ INSERT INTO Materias VALUES
 ('M05', 'Ecuaciones Diferenciales'),
 ('M06', 'Taller de Ingeniería');
 
--- Insertar Maestros (Tú y un ejemplo adicional)
+-- Insertar Maestros 
 INSERT INTO Datos_maestro VALUES 
 ('J01', 'Santiago Agirre', 'Sede Meléndez, Univalle', '3000000000', 'S01', 'C01'),
 ('B01', 'Leonardo Bermeo', 'Edificio E21, Univalle', '3001112233', 'S01', 'C01');
 
--- Asignación de Materias (Tú dictas Software y Diseño Lógico)
+-- Asignación de Materias 
 INSERT INTO Asignación VALUES 
 ('J01', 'M01'), -- Jaider -> Desarrollo de Software
 ('J01', 'M04'), -- Jaider -> Diseño Lógico
 ('B01', 'M06'); -- Bermeo -> Taller de Ingeniería
 
 -- 6. CONSULTA FINAL (JOIN)
--- Esta consulta une todas las tablas para mostrar la información completa
+
 SELECT 
     m.NOMBRE AS 'Nombre del Maestro',
     c.CARRERA AS 'Carrera',
